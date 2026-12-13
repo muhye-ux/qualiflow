@@ -12,6 +12,7 @@ declare module "vitest" {
   export interface ProvidedContext {
     adminUrl: string;
     appUrl: string;
+    authUrl: string;
   }
 }
 
@@ -27,10 +28,14 @@ export default async function setup(project: TestProject) {
   const appUrl = new URL(adminUrl);
   appUrl.username = "app_user";
   appUrl.password = APP_PASSWORD;
+  const authUrl = new URL(adminUrl);
+  authUrl.username = "auth_service";
+  authUrl.password = "auth_service_test_password";
 
-  await migrate(adminUrl.toString(), appUrl.toString());
+  await migrate(adminUrl.toString(), { appUrl: appUrl.toString(), authUrl: authUrl.toString() });
   project.provide("adminUrl", adminUrl.toString());
   project.provide("appUrl", appUrl.toString());
+  project.provide("authUrl", authUrl.toString());
 
   return async () => {
     const c = new pg.Client({ connectionString: ADMIN_URL });

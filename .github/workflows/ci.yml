@@ -35,3 +35,9 @@ jobs:
         run: pnpm --filter @qualiflow/web build
         env:
           DATABASE_URL: postgres://app_user:unused@localhost:5432/unused
+          DATABASE_AUTH_URL: postgres://auth_service:unused@localhost:5432/unused
+          AUTH_SECRET: build-time-placeholder-not-used-at-runtime
+      - name: Install Playwright browser
+        run: pnpm --filter @qualiflow/tests exec playwright install --with-deps chromium
+      - name: End-to-end tests (desktop and mobile)
+        run: pnpm e2e

@@ -9,6 +9,9 @@ const envSchema = z.object({
   DATA_REGION: z.enum(["eu", "us"]).default("eu"),
   DATABASE_URL: z.string().min(1),
   DATABASE_ADMIN_URL: z.string().min(1).optional(),
+  DATABASE_AUTH_URL: z.string().min(1).optional(),
+  EMAIL_TRANSPORT: z.enum(["resend", "smtp", "file", "console"]).default("console"),
+  EMAIL_FILE_DIR: z.string().optional(),
   AUTH_SECRET: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("QualiFlow <notifications@example.com>"),
@@ -33,9 +36,10 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
   }
   const env = parsed.data;
   if (env.APP_ENV === "production") {
-    const missing = (["AUTH_SECRET", "RESEND_API_KEY", "S3_BUCKET"] as const).filter((k) => !env[k]);
+    const missing = (["AUTH_SECRET", "RESEND_API_KEY", "S3_BUCKET", "DATABASE_AUTH_URL"] as const).filter((k) => !env[k]);
     if (missing.length) throw new Error(`Missing required production settings: ${missing.join(", ")}`);
     if (env.AUTH_SECRET && env.AUTH_SECRET.length < 32) throw new Error("AUTH_SECRET must be at least 32 characters");
+    if (env.EMAIL_TRANSPORT !== "resend") throw new Error("EMAIL_TRANSPORT must be resend in production");
   }
   return env;
 }

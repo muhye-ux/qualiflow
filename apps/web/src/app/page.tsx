@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge, Button, Card, CardBody, CardHeader } from "@qualiflow/ui";
 
 export default function Home() {
@@ -13,15 +14,15 @@ export default function Home() {
         into supplier performance from one intelligent platform.
       </p>
       <Card>
-        <CardHeader title="Build status" actions={<Badge tone="blue">Milestone 1</Badge>} />
+        <CardHeader title="Early access" actions={<Badge tone="blue">In development</Badge>} />
         <CardBody className="text-sm text-gray-600">
-          Foundations are in place: database with tenant isolation, audit log and design system. Sign-up arrives in
-          milestone 2.
+          You can create your company account and invite your team today. Supplier management, incidents and SCARs
+          are being added next.
         </CardBody>
       </Card>
       <div className="flex gap-2">
-        <Button variant="primary" disabled>Start free trial</Button>
-        <Button disabled>Sign in</Button>
+        <Link href="/signup"><Button variant="primary">Start free trial</Button></Link>
+        <Link href="/signin"><Button>Sign in</Button></Link>
       </div>
     </main>
   );

@@ -1,0 +1,16 @@
+{
+  "name": "@qualiflow/tests",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "e2e": "playwright test --trace off" },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@qualiflow/db": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "pg": "^8.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

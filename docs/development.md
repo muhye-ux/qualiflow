@@ -21,6 +21,7 @@ pnpm dev                      # http://localhost:3000, health check at /api/heal
 ```bash
 pnpm test        # unit and database tests (needs Postgres; creates and drops a temporary database)
 pnpm typecheck
+pnpm --filter @qualiflow/web build && pnpm e2e   # browser tests on desktop and phone sizes
 ```
 
 Database tests connect with `TEST_DATABASE_ADMIN_URL`
@@ -34,6 +35,9 @@ Database tests connect with `TEST_DATABASE_ADMIN_URL`
 | `apps/worker` | Background jobs (reminders, escalation, email, exports) — from milestone M7 |
 | `packages/config` | Environment validation and the demo-data guard |
 | `packages/db` | SQL migrations, Row Level Security, migration runner, `withTenant`, `writeAudit` |
+| `packages/domain` | Business rules: organizations, team, permissions (and the modules to come) |
+| `packages/email` | Email sending (Resend in production; SMTP, file or console in development) and templates |
+| `tests/e2e` | Playwright end-to-end tests |
 | `packages/ui` | Design system components and tokens |
 | `docs/` | Specification, design documents and prototype |
 

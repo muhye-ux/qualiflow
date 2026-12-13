@@ -19,7 +19,7 @@ Phase 0 (design before code) documents, for review:
 
 - [x] Phase 0: design (approved)
 - [x] M1 Foundations: monorepo, database with tenant isolation and audit log, design system, CI
-- [ ] M2 Identity and organizations
+- [x] M2 Identity and organizations: sign-up, email verification, password reset, company setup, team invitations and roles
 - [ ] M3 Suppliers
 - [ ] M4 Incidents and attachments
 - [ ] M5 SCAR workflow

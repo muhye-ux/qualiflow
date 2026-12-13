@@ -1,0 +1,11 @@
+{
+  "from": "QualiFlow <notifications@example.com>",
+  "to": "officer-desktop-1797185014949@example.test",
+  "subject": "Lena Krüger invited you to Northwind Cosmetics desktop-1797185014949 on QualiFlow",
+  "html": "<!DOCTYPE html><html><body style=\"margin:0;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#111827;font-size:15px;line-height:1.5\">\n<div style=\"max-width:560px;margin:0 auto;padding:32px 20px\">\n<div style=\"font-weight:700;font-size:17px;color:#0b1b33;margin-bottom:20px\">QualiFlow</div>\n<div style=\"background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:28px\">\n<h1 style=\"font-size:20px;margin:0 0 16px;color:#0b1b33\">Join Northwind Cosmetics desktop-1797185014949 on QualiFlow</h1><p style=\"margin:0 0 14px\">Lena Krüger invited you to join <b>Northwind Cosmetics desktop-1797185014949</b> as <b>Quality Officer</b>.</p><p style=\"margin:0 0 14px\">QualiFlow is where your team manages suppliers, quality incidents and corrective actions.</p><p style=\"margin:22px 0\"><a href=\"http://localhost:3005/invite/TrmewRnNW_oV5M_i-5M3AxFW-wvVWO3IEkd-H9rYeog\" style=\"background:#1f5fd1;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;display:inline-block\">Accept invitation</a></p>\n       <p style=\"margin:0 0 14px;font-size:12px;color:#6b7280\">Or paste this link into your browser:<br><span style=\"word-break:break-all\">http://localhost:3005/invite/TrmewRnNW_oV5M_i-5M3AxFW-wvVWO3IEkd-H9rYeog</span></p>\n</div>\n<p style=\"font-size:12px;color:#6b7280;margin:16px 4px\">This invitation expires in 7 days. If you weren't expecting it, you can ignore this email.</p>\n</div></body></html>",
+  "text": "Lena Krüger invited you to join Northwind Cosmetics desktop-1797185014949 on QualiFlow as Quality Officer.\n\nAccept the invitation:\nhttp://localhost:3005/invite/TrmewRnNW_oV5M_i-5M3AxFW-wvVWO3IEkd-H9rYeog\n\nThis invitation expires in 7 days.",
+  "idempotencyKey": "invitation-9c0d22ac-baf7-470b-8b60-e1b887773d38",
+  "tags": {
+    "type": "invitation"
+  }
+}
