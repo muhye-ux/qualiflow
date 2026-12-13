@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QualiFlow — UI/UX Prototype</title>
+<style>
+:root{
+  --navy-900:#0b1b33;--navy-800:#13284a;--navy-700:#1c3763;
+  --blue-600:#1f5fd1;--blue-500:#2f6fe4;--blue-50:#eef4ff;
+  --gray-900:#111827;--gray-700:#374151;--gray-500:#6b7280;--gray-400:#9ca3af;
+  --gray-200:#e5e7eb;--gray-100:#f3f4f6;--gray-50:#f9fafb;--white:#fff;
+  --green-600:#15803d;--green-50:#ecfdf3;--amber-600:#b45309;--amber-50:#fffbeb;
+  --red-600:#b91c1c;--red-50:#fef2f2;--violet-600:#6d28d9;--violet-50:#f5f3ff;
+  --radius:10px;--radius-sm:6px;
+  --shadow:0 1px 2px rgba(16,24,40,.05);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);font-size:14px;line-height:1.5;color:var(--gray-900);background:var(--gray-50)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue-600);text-decoration:none}
+h1{font-size:22px;line-height:1.3;margin:0;font-weight:650;letter-spacing:-.01em}
+h2{font-size:15px;margin:0;font-weight:600}
+h3{font-size:13px;margin:0;font-weight:600;color:var(--gray-700)}
+.muted{color:var(--gray-500)}
+.small{font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+
+/* Shell */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.sidebar{background:var(--navy-900);color:#c9d4e8;padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:650;font-size:16px;padding:4px 8px 16px}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--blue-500);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+.org{margin:0 4px 12px;padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;font-size:12.5px}
+.org b{color:#fff;display:block;font-size:13px}
+.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#7f8fab;padding:12px 10px 4px}
+.nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:#c9d4e8;cursor:pointer}
+.nav a:hover{background:var(--navy-800);color:#fff}
+.nav a.active{background:var(--navy-700);color:#fff}
+.nav svg{width:16px;height:16px;flex:none;opacity:.85}
+.nav .count{margin-left:auto;font-size:11px;background:rgba(255,255,255,.12);padding:0 7px;border-radius:10px}
+.sidebar .spacer{flex:1}
+.user{display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px}
+.avatar{width:28px;height:28px;border-radius:50%;background:#2a4573;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:5}
+.btn.menu-btn{display:none}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;border:1px solid var(--gray-200);border-radius:8px;padding:6px 10px;color:var(--gray-500);background:var(--gray-50)}
+.search input{border:0;outline:0;background:transparent;width:100%}
+.topbar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.content{padding:24px;max-width:1280px;width:100%}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.crumbs{font-size:12.5px;color:var(--gray-500);margin-bottom:4px}
+.crumbs a{color:var(--gray-500)}
+
+/* Components */
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--gray-200);background:var(--white);font-weight:550;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--gray-50)}
+.btn.primary{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
+.btn.primary:hover{background:#1a52b8}
+.btn.danger{color:var(--red-600)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn svg{width:15px;height:15px}
+.card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--gray-100);gap:8px}
+.card-b{padding:16px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.main-side{grid-template-columns:minmax(0,1fr) 320px}
+.kpi{padding:14px 16px}
+.kpi .label{font-size:12.5px;color:var(--gray-500)}
+.kpi .value{font-size:24px;font-weight:650;letter-spacing:-.02em;margin-top:2px}
+.kpi .delta{font-size:12px;color:var(--gray-500)}
+.kpi .delta.bad{color:var(--red-600)}.kpi .delta.good{color:var(--green-600)}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:550;border:1px solid transparent;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-green{background:var(--green-50);color:var(--green-600)}
+.b-amber{background:var(--amber-50);color:var(--amber-600)}
+.b-red{background:var(--red-50);color:var(--red-600)}
+.b-blue{background:var(--blue-50);color:var(--blue-600)}
+.b-gray{background:var(--gray-100);color:var(--gray-700)}
+.b-violet{background:var(--violet-50);color:var(--violet-600)}
+.sev{font-size:12px;font-weight:600}
+.sev.critical{color:var(--red-600)}.sev.major{color:var(--amber-600)}.sev.minor{color:var(--gray-500)}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.select{height:34px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;background:var(--white)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:550;color:var(--gray-500);text-align:left;padding:10px 16px;border-bottom:1px solid var(--gray-200);background:var(--gray-50);white-space:nowrap}
+td{padding:11px 16px;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--gray-50)}
+.score{display:flex;align-items:center;gap:8px}
+.bar{height:6px;border-radius:3px;background:var(--gray-100);width:80px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue-500)}
+
+.form{display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field label{display:block;font-size:12.5px;font-weight:550;margin-bottom:5px;color:var(--gray-700)}
+.field .hint{font-size:12px;color:var(--gray-500);margin-top:4px}
+.input,.textarea{width:100%;border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px;background:var(--white)}
+.input{height:36px}
+.textarea{min-height:84px;resize:vertical}
+.input:focus,.textarea:focus,.select:focus{outline:2px solid #bcd3fb;border-color:var(--blue-500)}
+.seg{display:inline-flex;border:1px solid var(--gray-200);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--white);padding:6px 14px;cursor:pointer;border-right:1px solid var(--gray-200)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--blue-50);color:var(--blue-600);font-weight:600}
+.drop{border:1.5px dashed var(--gray-200);border-radius:var(--radius);padding:18px;text-align:center;color:var(--gray-500);background:var(--gray-50)}
+.req{color:var(--red-600)}
+
+.dl{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:13.5px}
+.dl dt{color:var(--gray-500)}.dl dd{margin:0}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--gray-200);margin-bottom:16px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:9px 12px;cursor:pointer;color:var(--gray-500);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--gray-900);border-color:var(--blue-600);font-weight:600}
+
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 0 16px 24px}
+.timeline li::before{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 0 3px var(--blue-50)}
+.timeline li::after{content:"";position:absolute;left:9.5px;top:18px;bottom:0;width:1px;background:var(--gray-200)}
+.timeline li:last-child::after{display:none}
+.timeline .t{font-size:12px;color:var(--gray-500)}
+
+.stepper{display:flex;gap:0;overflow-x:auto;padding-bottom:2px}
+.step{flex:1;min-width:110px;position:relative;padding-top:18px;font-size:12px;color:var(--gray-500);text-align:center}
+.step::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:var(--gray-200)}
+.step::after{content:"";position:absolute;top:0;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--white);border:2px solid var(--gray-200)}
+.step.done::before,.step.done::after{background:var(--blue-500);border-color:var(--blue-500)}
+.step.now::after{border-color:var(--blue-500);background:var(--white);box-shadow:0 0 0 3px var(--blue-50)}
+.step.now{color:var(--gray-900);font-weight:600}
+
+.section{border:1px solid var(--gray-200);border-radius:var(--radius);background:var(--white);margin-bottom:12px}
+.section-h{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.section-h .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gray-100);font-weight:650;font-size:12.5px;flex:none}
+.section.complete .num{background:var(--green-50);color:var(--green-600)}
+.section.open .num{background:var(--blue-600);color:#fff}
+.section-b{padding:0 16px 16px 54px;display:none}
+.section.open .section-b{display:block}
+.whys{display:grid;gap:8px}
+.why{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fish .cell{border:1px solid var(--gray-200);border-radius:8px;padding:8px}
+.fish .cell b{font-size:12px;color:var(--gray-500);display:block;margin-bottom:4px}
+
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--gray-500);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.hbar{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
+.hbar .track{height:8px;background:var(--gray-100);border-radius:4px;overflow:hidden}
+.hbar .track i{display:block;height:100%;background:var(--navy-700);border-radius:4px}
+
+.toast{position:fixed;right:20px;bottom:20px;background:var(--navy-900);color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none;z-index:50}
+.modal-bg{position:fixed;inset:0;background:rgba(11,27,51,.35);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal{background:var(--white);border-radius:12px;width:100%;max-width:480px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal .card-b{display:grid;gap:12px}
+.proto-note{font-size:12px;background:var(--amber-50);color:var(--amber-600);border:1px solid #fde68a;border-radius:8px;padding:6px 10px;margin-bottom:16px}
+.screen{display:none}.screen.on{display:block}
+
+/* Portal (supplier) */
+.portal{min-height:100vh;background:var(--gray-50)}
+.portal-top{background:var(--white);border-bottom:1px solid var(--gray-200);height:56px;display:flex;align-items:center;padding:0 24px;gap:12px}
+.portal-top .who{margin-left:auto;font-size:13px;color:var(--gray-500)}
+.portal .content{max-width:880px;margin:0 auto}
+
+/* Responsive */
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.main-side{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:30;transform:translateX(-100%);transition:transform .2s}
+  .sidebar.show{transform:none}
+  .btn.menu-btn{display:inline-flex}
+  .content{padding:16px}
+  .topbar{padding:0 12px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.form-row,.form-row.three{grid-template-columns:1fr}
+  .dl{grid-template-columns:1fr;gap:2px}
+  .dl dt{margin-top:8px}
+  .hide-m{display:none}
+  .section-b{padding-left:16px}
+  .fish{grid-template-columns:1fr}
+  .hbar{grid-template-columns:110px 1fr 32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== INTERNAL APP ==================== -->
+<div class="app" id="internal">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">Q</div>QualiFlow</div>
+    <div class="org"><b>Northwind Cosmetics GmbH</b>Hamburg plant · EUR · Europe/Berlin</div>
+    <nav class="nav" id="nav">
+      <a data-go="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+      <a data-go="suppliers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>Suppliers</a>
+      <a data-go="incidents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Incidents<span class="count">7</span></a>
+      <a data-go="scar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>SCARs<span class="count">12</span></a>
+      <a class="muted-link" title="Phase 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>CAPA</a>
+      <a title="Phase 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Documents</a>
+      <a title="Phase 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Reports</a>
+      <div class="nav-label">Organization</div>
+      <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M22 11h-6"/></svg>Team</a>
+      <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+      <div class="nav-label">Preview</div>
+      <a data-portal="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>Supplier portal view</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="user"><div class="avatar">LK</div><div><b style="color:#fff">Lena Krüger</b><br>Quality Manager</div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn ghost menu-btn" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search suppliers, incidents, SCARs…"></label>
+      <div class="right">
+        <button class="btn primary" data-go="new-incident"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span class="hide-m">New incident</span></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="proto-note">Prototype for design review. All names and figures are placeholders, not real records.</div>
+
+      <!-- DASHBOARD -->
+      <section class="screen on" id="s-dashboard">
+        <div class="page-head">
+          <div><h1>Quality overview</h1><div class="muted">Hamburg plant · last 6 months</div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select class="select"><option>Last 6 months</option><option>Last 30 days</option><option>Year to date</option></select>
+            <select class="select hide-m"><option>All suppliers</option></select>
+            <button class="btn" data-toast="Export queued — you'll get an email when the Excel file is ready.">Export</button>
+          </div>
+        </div>
+        <div class="grid kpis" style="margin-bottom:16px">
+          <div class="card kpi"><div class="label">Approved suppliers</div><div class="value">38 <span class="muted" style="font-size:14px;font-weight:500">/ 46</span></div><div class="delta">5 under evaluation</div></div>
+          <div class="card kpi"><div class="label">Open incidents</div><div class="value">7</div><div class="delta bad">+2 vs prior period</div></div>
+          <div class="card kpi"><div class="label">Open SCARs</div><div class="value">12</div><div class="delta bad">3 overdue</div></div>
+          <div class="card kpi"><div class="label">Avg. SCAR closure</div><div class="value">23 d</div><div class="delta good">−4 d vs prior period</div></div>
+          <div class="card kpi"><div class="label">On-time supplier response</div><div class="value">81%</div><div class="delta">from 27 responses</div></div>
+        </div>
+        <div class="grid two" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card-h"><h2>Supplier defects per month</h2><div class="legend"><span><i style="background:#c2410c"></i>Critical</span><span><i style="background:#f59e0b"></i>Major</span><span><i style="background:#93c5fd"></i>Minor</span></div></div>
+            <div class="card-b"><svg class="chart" viewBox="0 0 520 210" id="trend"></svg></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Open vs closed SCARs</h2><div class="legend"><span><i style="background:#1f5fd1"></i>Opened</span><span><i style="background:#13284a"></i>Closed</span></div></div>
+            <div class="card-b"><svg class="chart" viewBox="0 0 520 210" id="scarChart"></svg></div>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <div class="card-h"><h2>Defects by category</h2><span class="muted small">42 incidents</span></div>
+            <div class="card-b" id="byCat"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Lowest supplier scores</h2><a data-go="suppliers">All suppliers</a></div>
+            <div class="table-wrap"><table><thead><tr><th>Supplier</th><th>Score</th><th class="hide-m">Open SCARs</th></tr></thead>
+              <tbody>
+                <tr class="click" data-go="supplier"><td>Bergmann Verpackung AG</td><td><div class="score"><div class="bar"><i style="width:64%"></i></div>64 <span class="badge b-red">Poor</span></div></td><td class="hide-m">3</td></tr>
+                <tr class="click" data-go="supplier"><td>Atlas Chemicals Ltd</td><td><div class="score"><div class="bar"><i style="width:72%"></i></div>72 <span class="badge b-amber">Needs impr.</span></div></td><td class="hide-m">2</td></tr>
+                <tr class="click" data-go="supplier"><td>Gulf Aromatics FZE</td><td><div class="score"><span class="muted">Insufficient data</span></div></td><td class="hide-m">1</td></tr>
+                <tr class="click" data-go="supplier"><td>Rotterdam Glass BV</td><td><div class="score"><div class="bar"><i style="width:83%"></i></div>83 <span class="badge b-blue">Good</span></div></td><td class="hide-m">0</td></tr>
+              </tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUPPLIERS -->
+      <section class="screen" id="s-suppliers">
+        <div class="page-head">
+          <div><h1>Suppliers</h1><div class="muted">46 suppliers · Growth plan (100 max)</div></div>
+          <div style="display:flex;gap:8px"><button class="btn" data-toast="Import CSV: upload, map columns, preview, then confirm.">Import</button><button class="btn hide-m">Export</button><button class="btn primary" data-toast="Opens the new supplier form.">Add supplier</button></div>
+        </div>
+        <div class="filters">
+          <select class="select"><option>Status: All</option><option>Approved</option><option>Conditional Approval</option><option>Under Evaluation</option><option>Suspended</option></select>
+          <select class="select"><option>Risk: All</option><option>High</option></select>
+          <select class="select"><option>Category: All</option><option>Packaging</option><option>Raw materials</option></select>
+          <select class="select hide-m"><option>Country: All</option></select>
+        </div>
+        <div class="card"><div class="table-wrap"><table>
+          <thead><tr><th>ID</th><th>Supplier</th><th class="hide-m">Category</th><th class="hide-m">Country</th><th>Status</th><th>Score</th><th class="hide-m">Open SCARs</th><th class="hide-m">Next evaluation</th></tr></thead>
+          <tbody id="supRows"></tbody>
+        </table></div></div>
+      </section>
+
+      <!-- SUPPLIER PROFILE -->
+      <section class="screen" id="s-supplier">
+        <div class="crumbs"><a data-go="suppliers">Suppliers</a> / SUP-0014</div>
+        <div class="page-head">
+          <div><h1>Bergmann Verpackung AG</h1><div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><span class="badge b-amber">Conditional Approval</span><span class="badge b-red">High risk</span><span class="muted small">Packaging · Germany</span></div></div>
+          <div style="display:flex;gap:8px"><button class="btn">Change status</button><button class="btn primary" data-go="new-incident">Report incident</button></div>
+        </div>
+        <div class="tabs"><button class="on">Overview</button><button>Incidents (9)</button><button>SCARs (5)</button><button>Documents (6)</button><button>Evaluations</button><button>Contacts</button><button>Audit history</button></div>
+        <div class="grid main-side">
+          <div class="grid">
+            <div class="card"><div class="card-h"><h2>Performance score</h2><span class="muted small">Period: Jul–Dec · computed 13 Dec</span></div>
+              <div class="card-b">
+                <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:14px"><span style="font-size:30px;font-weight:650">64</span><span class="badge b-red">Poor</span><span class="muted small">↓ 7 vs previous period</span></div>
+                <div class="hbar"><span>Product quality · 40%</span><div class="track"><i style="width:58%"></i></div><b>58</b></div>
+                <div class="hbar"><span>Delivery · 25%</span><div class="track"><i style="width:79%"></i></div><b>79</b></div>
+                <div class="hbar"><span>CA responsiveness · 20%</span><div class="track"><i style="width:55%"></i></div><b>55</b></div>
+                <div class="hbar"><span>Documentation · 15%</span><div class="track"><i style="width:70%;background:var(--gray-400)"></i></div><b>70</b></div>
+                <div class="muted small" style="margin-top:6px">Documentation score was entered manually by P. Okafor (Procurement). Product quality from 112 lots received, 9 incidents.</div>
+              </div></div>
+            <div class="card"><div class="card-h"><h2>Open SCARs</h2></div><div class="table-wrap"><table>
+              <thead><tr><th>SCAR</th><th>Problem</th><th>Status</th><th class="hide-m">Due</th></tr></thead>
+              <tbody>
+                <tr class="click" data-go="scar"><td class="mono">SCAR-2026-0031</td><td>Misprinted batch code on 200 ml cartons</td><td><span class="badge b-violet">Under Internal Review</span></td><td class="hide-m">18 Dec</td></tr>
+                <tr class="click" data-go="scar"><td class="mono">SCAR-2026-0027</td><td>Crushed shipper cases</td><td><span class="badge b-red">Overdue</span></td><td class="hide-m">2 Dec</td></tr>
+                <tr class="click" data-go="scar"><td class="mono">SCAR-2026-0019</td><td>Wrong carton dimensions</td><td><span class="badge b-blue">Corrective Actions In Progress</span></td><td class="hide-m">10 Jan</td></tr>
+              </tbody></table></div></div>
+          </div>
+          <div class="grid" style="align-content:start">
+            <div class="card"><div class="card-h"><h2>Details</h2><button class="btn ghost small">Edit</button></div><div class="card-b"><dl class="dl">
+              <dt>Supplier ID</dt><dd class="mono">SUP-0014</dd><dt>Contact</dt><dd>Jonas Bergmann<br><span class="muted">quality@bergmann.example</span></dd>
+              <dt>Products</dt><dd>Folding cartons, shipper cases</dd><dt>Qualified</dt><dd>14 Mar 2022</dd><dt>Last evaluation</dt><dd>30 Jun 2026</dd><dt>Next evaluation</dt><dd>31 Dec 2026</dd></dl></div></div>
+            <div class="card"><div class="card-h"><h2>Certificates</h2></div><div class="card-b" style="display:grid;gap:10px">
+              <div style="display:flex;justify-content:space-between;gap:8px"><span>ISO 9001:2015</span><span class="badge b-amber">Expires in 21 d</span></div>
+              <div style="display:flex;justify-content:space-between;gap:8px"><span>FSC Chain of Custody</span><span class="badge b-green">Valid</span></div>
+              <div style="display:flex;justify-content:space-between;gap:8px"><span>Quality agreement v3</span><span class="badge b-green">Approved</span></div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INCIDENTS LIST -->
+      <section class="screen" id="s-incidents">
+        <div class="page-head"><div><h1>Supplier incidents</h1><div class="muted">7 open</div></div><button class="btn primary" data-go="new-incident">New incident</button></div>
+        <div class="card"><div class="table-wrap"><table>
+          <thead><tr><th>ID</th><th>Supplier</th><th>Product / lot</th><th>Severity</th><th class="hide-m">Category</th><th>Status</th><th class="hide-m">Discovered</th></tr></thead>
+          <tbody>
+            <tr class="click" data-go="scar"><td class="mono">INC-2026-0058</td><td>Bergmann Verpackung AG</td><td>200 ml carton · L24-1187</td><td><span class="sev major">Major</span></td><td class="hide-m">Labeling defect</td><td><span class="badge b-blue">SCAR issued</span></td><td class="hide-m">4 Dec</td></tr>
+            <tr><td class="mono">INC-2026-0057</td><td>Atlas Chemicals Ltd</td><td>Glycerin 99.5% · AC-5521</td><td><span class="sev critical">Critical</span></td><td class="hide-m">Contamination</td><td><span class="badge b-gray">Open</span></td><td class="hide-m">3 Dec</td></tr>
+            <tr><td class="mono">INC-2026-0055</td><td>Rotterdam Glass BV</td><td>50 ml jar · RG-0912</td><td><span class="sev minor">Minor</span></td><td class="hide-m">Damaged materials</td><td><span class="badge b-gray">Open</span></td><td class="hide-m">28 Nov</td></tr>
+          </tbody></table></div></div>
+      </section>
+
+      <!-- NEW INCIDENT -->
+      <section class="screen" id="s-new-incident">
+        <div class="crumbs"><a data-go="incidents">Incidents</a> / New</div>
+        <div class="page-head"><div><h1>Register supplier incident</h1><div class="muted">An ID is assigned when you save.</div></div></div>
+        <div class="grid main-side">
+          <div class="card"><div class="card-b form">
+            <div class="form-row"><div class="field"><label>Supplier <span class="req">*</span></label><select class="input"><option>Bergmann Verpackung AG (SUP-0014)</option></select></div>
+              <div class="field"><label>Product or material <span class="req">*</span></label><input class="input" value="Folding carton 200 ml"></div></div>
+            <div class="form-row three"><div class="field"><label>Batch / lot</label><input class="input" value="L24-1187"></div><div class="field"><label>PO number</label><input class="input" value="4500091822"></div><div class="field"><label>Quantity affected</label><input class="input" value="12,000 pcs"></div></div>
+            <div class="form-row"><div class="field"><label>Discovered on <span class="req">*</span></label><input class="input" type="date" value="2026-12-04"></div><div class="field"><label>Occurred on</label><input class="input" type="date"><div class="hint">Leave blank if unknown.</div></div></div>
+            <div class="form-row"><div class="field"><label>Defect category <span class="req">*</span></label><select class="input"><option>Labeling defects</option><option>Material contamination</option><option>Incorrect specifications</option><option>Packaging defects</option><option>Damaged materials</option><option>Incorrect quantity</option><option>Documentation issues</option><option>Delivery-related quality issues</option><option>Other</option></select></div>
+              <div class="field"><label>Severity <span class="req">*</span></label><div class="seg" id="sevSeg"><button type="button">Critical</button><button type="button" class="on">Major</button><button type="button">Minor</button></div></div></div>
+            <div class="field"><label>Defect description <span class="req">*</span></label><textarea class="textarea">Batch code printed on carton side panel is illegible on approx. 30% of sampled units (AQL sample 315, 96 rejects).</textarea></div>
+            <div class="form-row"><div class="field"><label>Financial / operational impact</label><input class="input" placeholder="e.g. 1,850.00 EUR, line stop 3 h"></div><div class="field"><label>Assigned quality officer</label><select class="input"><option>Murat Demir</option></select></div></div>
+            <div class="field"><label>Images and documents</label><div class="drop">Drop files here or <a>browse</a><br><span class="small">PDF, DOCX, XLSX, JPEG, PNG · up to 25 MB each</span></div></div>
+          </div></div>
+          <div class="grid" style="align-content:start">
+            <div class="card"><div class="card-b" style="display:grid;gap:10px">
+              <button class="btn primary" data-toast="INC-2026-0059 created · audit entry recorded">Save incident</button>
+              <button class="btn" data-go="scar" data-toast="SCAR-2026-0032 drafted from INC-2026-0059">Save and create SCAR</button>
+              <button class="btn ghost" data-go="incidents">Cancel</button>
+            </div></div>
+            <div class="card"><div class="card-b small muted">Critical incidents notify all Quality Managers immediately. Others appear in the open incidents queue.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCAR DETAIL -->
+      <section class="screen" id="s-scar">
+        <div class="crumbs"><a>SCARs</a> / SCAR-2026-0031</div>
+        <div class="page-head">
+          <div><h1>Misprinted batch code on 200 ml cartons</h1>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><span class="mono">SCAR-2026-0031</span><span class="badge b-violet" id="scarStatus">Under Internal Review</span><span class="sev major">Major</span><span class="muted small">Bergmann Verpackung AG · from INC-2026-0058</span></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" data-modal="revision">Request revision</button>
+            <button class="btn danger" data-modal="reject">Reject</button>
+            <button class="btn primary" id="acceptBtn">Accept response</button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px"><div class="card-b"><div class="stepper" id="stepper"></div></div></div>
+        <div class="grid main-side">
+          <div>
+            <div class="tabs"><button class="on">Supplier response (round 1)</button><button>Problem &amp; evidence</button><button>Messages (3)</button></div>
+            <div class="card" style="margin-bottom:12px"><div class="card-h"><h2>A. Immediate correction</h2><span class="muted small">Submitted 11 Dec 14:20 CET</span></div><div class="card-b">
+              <p style="margin-top:0">Quarantined remaining stock of lot L24-1187 (8,400 pcs at our site). Replacement lot L24-1203 printed and 100% inspected; shipped 12 Dec.</p>
+              <dl class="dl"><dt>Affected quantity</dt><dd>20,400 pcs (12,000 delivered, 8,400 in stock)</dd></dl></div></div>
+            <div class="card" style="margin-bottom:12px"><div class="card-h"><h2>B. Root cause</h2><span class="badge b-gray">5 Whys used</span></div><div class="card-b">
+              <p style="margin-top:0"><b>Root cause:</b> inkjet print head nozzle clogging after a changeover; no nozzle check in changeover procedure.</p>
+              <ol class="small" style="margin:0;padding-left:18px;color:var(--gray-700)"><li>Code illegible → print density low on one side</li><li>Low density → partially blocked nozzles</li><li>Blocked nozzles → ink dried during 6 h line stop</li><li>Ink dried → no purge step at restart</li><li>No purge step → changeover SOP-PR-12 did not include it</li></ol></div></div>
+            <div class="card" style="margin-bottom:12px"><div class="card-h"><h2>C. Corrective action plan</h2></div><div class="table-wrap"><table>
+              <thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>
+              <tr><td>Add nozzle check and purge to SOP-PR-12</td><td>K. Weber</td><td>20 Dec</td><td><span class="badge b-blue">In progress</span></td></tr>
+              <tr><td>Install vision camera for code legibility</td><td>T. Schulz</td><td>31 Jan</td><td><span class="badge b-gray">Planned</span></td></tr>
+              </tbody></table></div></div>
+            <div class="card"><div class="card-h"><h2>D–E. Prevention and evidence</h2></div><div class="card-b">
+              <p style="margin-top:0">Same printer type on lines 2 and 4; SOP change applies to all three lines.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge b-gray">SOP-PR-12_rev4.pdf</span><span class="badge b-gray">print_sample_L24-1203.jpg</span><span class="badge b-gray">training_record.xlsx</span></div></div></div>
+          </div>
+          <div class="grid" style="align-content:start">
+            <div class="card"><div class="card-h"><h2>Deadlines</h2></div><div class="card-b"><dl class="dl" style="grid-template-columns:120px 1fr">
+              <dt>Containment</dt><dd>8 Dec <span class="badge b-green">Met</span></dd><dt>RCA + plan</dt><dd>18 Dec <span class="badge b-green">Met</span></dd><dt>Verification</dt><dd class="muted">Not scheduled</dd></dl></div></div>
+            <div class="card"><div class="card-h"><h2>Audit history</h2><span class="muted small">Immutable</span></div><div class="card-b"><ul class="timeline" id="audit">
+              <li><b>Lena Krüger</b> opened review<div class="t">13 Dec 09:02</div></li>
+              <li><b>Jonas Bergmann</b> (supplier) submitted response round 1<div class="t">11 Dec 14:20</div></li>
+              <li>Reminder sent to supplier (3 days before due)<div class="t">5 Dec 08:00 · system</div></li>
+              <li><b>Lena Krüger</b> issued SCAR to 2 contacts<div class="t">4 Dec 16:41</div></li>
+              <li><b>Lena Krüger</b> created draft from INC-2026-0058<div class="t">4 Dec 16:30</div></li>
+            </ul></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SUPPLIER PORTAL ==================== -->
+<div class="portal" id="portal" style="display:none">
+  <div class="portal-top"><div class="logo">Q</div><b>QualiFlow</b><span class="muted hide-m">Supplier portal</span><span class="who"><span class="hide-m">Jonas Bergmann · </span>Bergmann Verpackung AG · <a id="backInternal">Exit preview</a></span></div>
+  <div class="content">
+    <div class="proto-note">Prototype for design review. The supplier only ever sees requests addressed to their own company.</div>
+    <div class="crumbs">Requests from Northwind Cosmetics GmbH</div>
+    <div class="page-head"><div><h1>SCAR-2026-0031 · Misprinted batch code on 200 ml cartons</h1>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><span class="badge b-amber">Awaiting your response</span><span class="sev major">Major</span><span class="muted small">Root cause and plan due <b>18 Dec 2026, 17:00 CET</b> (5 days)</span></div></div>
+      <button class="btn">Message Northwind</button></div>
+    <div class="card" style="margin-bottom:16px"><div class="card-b">
+      <h3 style="margin-bottom:6px">What Northwind found</h3>
+      <p style="margin:0">Batch code on carton side panel illegible on approx. 30% of sampled units, lot L24-1187, PO 4500091822, 12,000 pcs delivered.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="badge b-gray">photo_defect_01.jpg</span><span class="badge b-gray">AQL_report.pdf</span></div>
+    </div></div>
+
+    <div id="sections"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <span class="muted small">Draft saved automatically · 13 Dec 10:14</span>
+      <div style="display:flex;gap:8px"><button class="btn">Save draft</button><button class="btn primary" data-toast="Response submitted. Northwind has been notified.">Submit response</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg"><div class="modal">
+  <div class="card-h"><h2 id="modalTitle">Request revision</h2><button class="btn ghost" data-close>✕</button></div>
+  <div class="card-b">
+    <div class="field"><label>Comment to supplier <span class="req">*</span></label><textarea class="textarea" placeholder="Explain what needs to change…"></textarea><div class="hint">Required. Visible to the supplier and recorded in the audit history.</div></div>
+    <div class="field" id="newDue"><label>New response deadline</label><input class="input" type="date" value="2026-12-23"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-close>Cancel</button><button class="btn primary" id="modalOk">Send</button></div>
+  </div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- Placeholder data (prototype only) ----------
+const suppliers=[
+ ["SUP-0014","Bergmann Verpackung AG","Packaging","DE","Conditional Approval","amber",64,3,"31 Dec 2026"],
+ ["SUP-0009","Atlas Chemicals Ltd","Raw materials","GB","Approved","green",72,2,"15 Feb 2027"],
+ ["SUP-0031","Gulf Aromatics FZE","Fragrances","AE","Under Evaluation","blue",null,1,"20 Dec 2026"],
+ ["SUP-0022","Rotterdam Glass BV","Packaging","NL","Approved","green",83,0,"3 Apr 2027"],
+ ["SUP-0003","Midwest Surfactants Inc.","Raw materials","US","Approved","green",91,0,"9 May 2027"],
+ ["SUP-0040","Al Noor Labels Co.","Labels","SA","Pending Approval","gray",null,0,"—"],
+ ["SUP-0017","Lyon Pompes SAS","Components","FR","Suspended","red",58,1,"—"],
+];
+function cls(s){return s==null?'':s>=90?'<span class="badge b-green">Excellent</span>':s>=80?'<span class="badge b-blue">Good</span>':s>=70?'<span class="badge b-amber">Needs impr.</span>':'<span class="badge b-red">Poor</span>'}
+document.getElementById('supRows').innerHTML=suppliers.map(r=>`<tr class="click" data-go="supplier"><td class="mono">${r[0]}</td><td><b style="font-weight:550">${r[1]}</b></td><td class="hide-m">${r[2]}</td><td class="hide-m">${r[3]}</td><td><span class="badge b-${r[5]}">${r[4]}</span></td><td>${r[6]==null?'<span class="muted small">Insufficient data</span>':`<div class="score"><div class="bar"><i style="width:${r[6]}%"></i></div>${r[6]} ${cls(r[6])}</div>`}</td><td class="hide-m">${r[7]}</td><td class="hide-m">${r[8]}</td></tr>`).join('');
+
+// ---------- Charts (inline SVG) ----------
+const months=["Jul","Aug","Sep","Oct","Nov","Dec"];
+const crit=[1,0,2,1,1,2],maj=[3,4,2,5,4,3],min=[2,3,4,2,3,1];
+(function(){const s=document.getElementById('trend');let g='';const max=10,h=160,top=15,left=30,w=480/months.length;
+ for(let i=0;i<=2;i++){const y=top+h-h*i/2;g+=`<line x1="${left}" x2="510" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="${left-8}" y="${y+4}" font-size="11" fill="#9ca3af" text-anchor="end">${max*i/2}</text>`}
+ months.forEach((m,i)=>{const x=left+i*w+w*.25,bw=w*.5;let y=top+h;[[min[i],'#93c5fd'],[maj[i],'#f59e0b'],[crit[i],'#c2410c']].forEach(([v,c])=>{const bh=h*v/max;y-=bh;g+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${c}"/>`});g+=`<text x="${x+bw/2}" y="${top+h+18}" font-size="11" fill="#6b7280" text-anchor="middle">${m}</text>`});s.innerHTML=g})();
+(function(){const s=document.getElementById('scarChart');const op=[4,6,3,7,5,4],cl=[3,4,5,4,6,3];let g='';const max=8,h=160,top=15,left=30,w=480/months.length;
+ for(let i=0;i<=2;i++){const y=top+h-h*i/2;g+=`<line x1="${left}" x2="510" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="${left-8}" y="${y+4}" font-size="11" fill="#9ca3af" text-anchor="end">${max*i/2}</text>`}
+ months.forEach((m,i)=>{const x=left+i*w+w*.2,bw=w*.28;[[op[i],'#1f5fd1',0],[cl[i],'#13284a',bw+3]].forEach(([v,c,o])=>{const bh=h*v/max;g+=`<rect x="${x+o}" y="${top+h-bh}" width="${bw}" height="${bh}" rx="2" fill="${c}"/>`});g+=`<text x="${x+bw}" y="${top+h+18}" font-size="11" fill="#6b7280" text-anchor="middle">${m}</text>`});s.innerHTML=g})();
+document.getElementById('byCat').innerHTML=[["Packaging defects",12],["Labeling defects",9],["Damaged materials",7],["Incorrect specifications",6],["Contamination",4],["Documentation",4]].map(([k,v])=>`<div class="hbar"><span>${k}</span><div class="track"><i style="width:${v/12*100}%"></i></div><b>${v}</b></div>`).join('');
+
+// ---------- SCAR stepper ----------
+const steps=["Draft","Issued","Awaiting response","Response submitted","Internal review","Actions in progress","Effectiveness check","Closed"];
+let cur=4;
+function drawStepper(){document.getElementById('stepper').innerHTML=steps.map((s,i)=>`<div class="step ${i<cur?'done':i===cur?'now':''}">${s}</div>`).join('')}
+drawStepper();
+document.getElementById('acceptBtn').onclick=()=>{cur=5;drawStepper();const st=document.getElementById('scarStatus');st.textContent='Corrective Actions In Progress';st.className='badge b-blue';
+ document.getElementById('audit').insertAdjacentHTML('afterbegin','<li><b>Lena Krüger</b> accepted response round 1<div class="t">just now</div></li>');toast('Response accepted · supplier notified · audit entry recorded')};
+
+// ---------- Supplier portal sections ----------
+const sec=[
+ ["Immediate correction","Containment actions, affected quantities and how further impact was prevented.",true,
+  `<div class="form"><div class="field"><label>Containment actions <span class="req">*</span></label><textarea class="textarea">Quarantined remaining stock of lot L24-1187 (8,400 pcs). Replacement lot L24-1203 printed and 100% inspected.</textarea></div><div class="form-row"><div class="field"><label>Affected quantity <span class="req">*</span></label><input class="input" value="20,400 pcs"></div><div class="field"><label>Stock checked at</label><input class="input" value="Our warehouse, goods in transit"></div></div></div>`],
+ ["Root cause analysis","Describe the root cause and attach evidence. 5 Whys and Fishbone are optional.",false,
+  `<div class="form"><div class="field"><label>Root cause <span class="req">*</span></label><textarea class="textarea" placeholder="What caused the defect, and why was it not detected?"></textarea></div>
+   <div class="field"><label>Method (optional)</label><div class="seg" id="rcaSeg"><button type="button" class="on">5 Whys</button><button type="button">Fishbone</button><button type="button">None</button></div></div>
+   <div id="rca-5w" class="whys">${[1,2,3,4,5].map(i=>`<div class="why"><span class="muted small">Why ${i}?</span><input class="input"></div>`).join('')}</div>
+   <div id="rca-fb" class="fish" style="display:none">${["Man","Machine","Method","Material","Measurement","Environment"].map(c=>`<div class="cell"><b>${c}</b><textarea class="textarea" style="min-height:56px"></textarea></div>`).join('')}</div>
+   <div class="field"><label>Supporting evidence</label><div class="drop">Drop files or <a>browse</a></div></div></div>`],
+ ["Corrective action plan","Each action needs a responsible person and a deadline.",false,
+  `<div class="table-wrap" style="border:1px solid var(--gray-200);border-radius:8px"><table><thead><tr><th>Action</th><th>Responsible</th><th>Deadline</th></tr></thead><tbody>
+   <tr><td><input class="input" placeholder="Describe the action"></td><td><input class="input"></td><td><input class="input" type="date"></td></tr></tbody></table></div><button class="btn" style="margin-top:10px">+ Add action</button>`],
+ ["Preventive measures","How recurrence will be prevented and which similar processes or products are affected.",false,
+  `<div class="form"><div class="field"><label>Recurrence prevention <span class="req">*</span></label><textarea class="textarea"></textarea></div><div class="field"><label>Similar processes or products potentially affected</label><textarea class="textarea"></textarea></div></div>`],
+ ["Implementation evidence","Documents, photographs and implementation records. Can be added later if actions are still in progress.",false,
+  `<div class="drop">Drop files or <a>browse</a><br><span class="small">PDF, DOCX, XLSX, JPEG, PNG · up to 25 MB each</span></div>`],
+];
+document.getElementById('sections').innerHTML=sec.map((s,i)=>`<div class="section ${s[2]?'complete':''} ${i===1?'open':''}"><div class="section-h"><div class="num">${s[2]?'✓':String.fromCharCode(65+i)}</div><div style="flex:1"><h2>${String.fromCharCode(65+i)}. ${s[0]}</h2><div class="muted small">${s[1]}</div></div><span class="muted small hide-m">${s[2]?'Complete':'To do'}</span></div><div class="section-b">${s[3]}</div></div>`).join('');
+document.querySelectorAll('.section-h').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+document.getElementById('rcaSeg').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b===e.target));const t=e.target.textContent;document.getElementById('rca-5w').style.display=t==='5 Whys'?'grid':'none';document.getElementById('rca-fb').style.display=t==='Fishbone'?'grid':'none'});
+document.getElementById('sevSeg').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b===e.target))});
+
+// ---------- Navigation, toasts, modals ----------
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+ const navKey={supplier:'suppliers','new-incident':'incidents'}[id]||id;
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===navKey));
+ document.getElementById('sidebar').classList.remove('show');window.scrollTo(0,0)}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2800)}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go)}
+ const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast);
+ const m=e.target.closest('[data-modal]');if(m){const rej=m.dataset.modal==='reject';document.getElementById('modalTitle').textContent=rej?'Reject response':'Request revision';document.getElementById('newDue').style.display=rej?'none':'block';document.getElementById('modalBg').style.display='flex'}
+ if(e.target.closest('[data-close]')||e.target.id==='modalBg')document.getElementById('modalBg').style.display='none';
+ if(e.target.closest('[data-portal]')){document.getElementById('internal').style.display='none';document.getElementById('portal').style.display='block';window.scrollTo(0,0)}
+});
+document.getElementById('modalOk').onclick=()=>{document.getElementById('modalBg').style.display='none';const st=document.getElementById('scarStatus');st.textContent='Revision Requested';st.className='badge b-amber';cur=3;drawStepper();toast('Sent to supplier · audit entry recorded')};
+document.getElementById('backInternal').onclick=()=>{document.getElementById('portal').style.display='none';document.getElementById('internal').style.display='grid'};
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('show');
+</script>
+</body>
+</html>
