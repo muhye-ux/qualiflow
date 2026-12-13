@@ -1,6 +1,6 @@
 # QualiFlow — User Journeys
 
-Status: proposal for board review (Phase 0, QUA-3)
+Status: approved (Phase 0, QUA-3)
 Diagrams are Mermaid; they render on GitHub and in most Markdown viewers.
 
 ## J1. Company signs up and invites its team (AC 1, 2)

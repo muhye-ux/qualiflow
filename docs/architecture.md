@@ -1,6 +1,6 @@
 # QualiFlow — System Architecture
 
-Status: proposal for board review (Phase 0, QUA-1)
+Status: approved (Phase 0, QUA-1)
 Source of truth for requirements: [SPEC.md](SPEC.md)
 
 ## 1. Goals that drive the design
@@ -64,10 +64,10 @@ flowchart LR
 | Validation | **Zod** shared between client and server | One schema per input; server always re-validates. |
 | Database | **PostgreSQL 16** (AWS RDS) | Required. RLS, JSONB for flexible RCA data, strong constraints. |
 | ORM / queries | **Drizzle ORM** + plain SQL migrations | SQL-first migrations that can declare RLS policies directly; typed queries. |
-| Auth | **Better Auth (self-hosted, in our Postgres)** with email/password, email verification, password reset, sessions; SSO (SAML/OIDC) later for Enterprise | "Supabase Auth or equivalent". Keeping auth in our own database lets RLS policies join directly against membership tables, avoids a second vendor for EU residency, and keeps the supplier portal session model under our control. Supabase remains a valid alternative if the team prefers managed auth. |
+| Auth | **Better Auth (self-hosted, in our Postgres)** — confirmed with email/password, email verification, password reset, sessions; SSO (SAML/OIDC) later for Enterprise | "Supabase Auth or equivalent". Keeping auth in our own database lets RLS policies join directly against membership tables, avoids a second vendor for EU residency, and keeps the supplier portal session model under our control. Supabase remains a valid alternative if the team prefers managed auth. |
 | Background jobs | **pg-boss** (jobs stored in PostgreSQL) in a separate worker process | Reminders, escalation, email, exports, scoring. No extra infrastructure (no Redis) for MVP. |
 | File storage | **AWS S3** (private bucket, SSE-KMS); MinIO locally | Presigned, short-lived URLs only; no public objects. |
-| Email | **Resend** (or AWS SES) behind an `EmailSender` interface | React Email templates, per-locale. |
+| Email | **Resend** (confirmed) behind an `EmailSender` interface | React Email templates, per-locale. |
 | Payments | **Stripe Billing** (Checkout + Customer Portal + webhooks) | Phase 2. Plan limits are stored in our DB and enforced server-side. |
 | Charts | **Recharts** | Custom dashboards per spec. |
 | Exports | **ExcelJS** for XLSX, **Playwright/Chromium HTML-to-PDF** in the worker | Exports run as jobs and land in storage. |
@@ -190,8 +190,8 @@ The MVP target is hundreds of organizations and thousands of users on one RDS in
 - AI workers consume the same domain-event outbox.
 - A provider interface in `packages/ai` so the model vendor is swappable and can be disabled per organization.
 
-## 13. Decisions needing board confirmation
+## 13. Decisions (confirmed by the owner, 13 Dec 2026)
 
-1. **Auth:** self-hosted Better Auth (recommended) vs Supabase Auth.
-2. **Launch regions:** EU (Frankfurt) and US at launch; UAE/KSA region later on demand. KSA customers may require in-kingdom hosting under the PDPL; this needs legal review before selling there.
-3. **Email provider:** Resend (faster to build) vs SES (cheaper at volume). Both sit behind the same interface.
+1. **Auth:** self-hosted Better Auth in our own PostgreSQL.
+2. **Launch regions:** EU (Frankfurt) and US at launch. UAE/KSA region later on demand; KSA may require in-kingdom hosting under the PDPL, so get legal review before selling there.
+3. **Email provider:** Resend, behind the `EmailSender` interface.

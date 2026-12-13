@@ -1,6 +1,6 @@
 # QualiFlow — Database Schema and Tenant Isolation
 
-Status: proposal for board review (Phase 0, QUA-2)
+Status: approved (Phase 0, QUA-2)
 Database: PostgreSQL 16. See [architecture.md](architecture.md) for how sessions set tenant context.
 
 ## 1. Conventions

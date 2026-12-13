@@ -1,6 +1,6 @@
 # QualiFlow — Security and Scalability Risk Register
 
-Status: proposal for board review (Phase 0, QUA-5)
+Status: approved (Phase 0, QUA-5)
 Likelihood and impact: H/M/L. Every risk has a mitigation and a named automated check where possible.
 
 ## 1. Security and privacy risks

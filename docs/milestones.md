@@ -1,6 +1,6 @@
 # QualiFlow — Development Milestone Plan
 
-Status: proposal for board review (Phase 0, QUA-4)
+Status: approved (Phase 0, QUA-4)
 
 Durations assume a small team (2–3 engineers plus design and QA support). Each milestone ends with a demo on the staging environment and its acceptance tests passing in CI. AC numbers refer to SPEC.md section 12.
 
