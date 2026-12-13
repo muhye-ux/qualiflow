@@ -7,5 +7,5 @@ coverage/
 *.log
 .DS_Store
 *.tsbuildinfo
-e2e/.mail/
+tests/e2e/.mail/
 test-results/
