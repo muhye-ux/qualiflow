@@ -14,4 +14,18 @@ Phase 0 (design before code) documents, for review:
 | [docs/risks.md](docs/risks.md) | Security and scalability risk register |
 | [docs/prototype/index.html](docs/prototype/index.html) | Clickable UI/UX prototype (open in a browser) |
 
-No application code yet: Phase 1 starts after these are approved.
+
+## Build progress
+
+- [x] Phase 0: design (approved)
+- [x] M1 Foundations: monorepo, database with tenant isolation and audit log, design system, CI
+- [ ] M2 Identity and organizations
+- [ ] M3 Suppliers
+- [ ] M4 Incidents and attachments
+- [ ] M5 SCAR workflow
+- [ ] M6 Supplier portal
+- [ ] M7 Notifications and reminders
+- [ ] M8 Dashboard and exports
+- [ ] M9 Hardening
+
+Developers: see [docs/development.md](docs/development.md).
