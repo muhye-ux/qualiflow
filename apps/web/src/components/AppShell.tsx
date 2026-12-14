@@ -15,7 +15,7 @@ const icon = (d: string) => (
 
 const NAV: NavItem[] = [
   { href: "/app", label: "Dashboard", icon: icon("M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z") },
-  { href: "/app/suppliers", label: "Suppliers", icon: icon("M3 21V8l9-5 9 5v13M9 21v-6h6v6"), soon: true },
+  { href: "/app/suppliers", label: "Suppliers", icon: icon("M3 21V8l9-5 9 5v13M9 21v-6h6v6") },
   { href: "/app/incidents", label: "Incidents", icon: icon("M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"), soon: true },
   { href: "/app/scars", label: "SCARs", icon: icon("M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"), soon: true },
 ];

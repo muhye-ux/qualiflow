@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { withTenant } from "@qualiflow/db";
+import { supplierUsage } from "@qualiflow/domain";
 import { Badge, Card, CardBody, CardHeader } from "@qualiflow/ui";
 import { getPool } from "@/lib/db";
 import { requireActor } from "@/lib/session";
@@ -21,10 +22,12 @@ export default async function DashboardPage() {
        where o.id = $1`, [actor.organizationId]);
     return rows[0];
   });
+  const suppliers = await supplierUsage(getPool(), actor);
   const trialDays = data.trial_ends_at
     ? Math.max(0, Math.ceil((new Date(data.trial_ends_at).getTime() - Date.now()) / 86_400_000))
     : null;
   const canManageTeam = actor.permissions.has("org.users.manage");
+  const canWriteSuppliers = actor.permissions.has("supplier.write");
 
   return (
     <div className="space-y-5">
@@ -58,9 +61,19 @@ export default async function DashboardPage() {
               </span>
               {canManageTeam && <Link href="/app/team" className="text-brand-600">Invite</Link>}
             </li>
-            <li className="flex items-center gap-3 text-gray-500">
-              <span className="grid size-6 place-items-center rounded-full bg-gray-100 text-xs font-bold">3</span>
-              Add your suppliers <Badge>Coming next</Badge>
+            <li className="flex items-center gap-3">
+              <span className={`grid size-6 place-items-center rounded-full text-xs font-bold ${suppliers.used > 0 ? "bg-success-50 text-success-600" : "bg-gray-100 text-gray-500"}`}>
+                {suppliers.used > 0 ? "✓" : "3"}
+              </span>
+              <span className="flex-1">
+                Add your suppliers
+                <span className="ml-2 text-gray-500">
+                  {suppliers.used} {suppliers.used === 1 ? "supplier" : "suppliers"}{suppliers.limit !== null ? ` of ${suppliers.limit}` : ""}
+                </span>
+              </span>
+              <Link href={suppliers.used > 0 ? "/app/suppliers" : canWriteSuppliers ? "/app/suppliers/import" : "/app/suppliers"} className="text-brand-600">
+                {suppliers.used > 0 || !canWriteSuppliers ? "View" : "Add or import"}
+              </Link>
             </li>
             <li className="flex items-center gap-3 text-gray-500">
               <span className="grid size-6 place-items-center rounded-full bg-gray-100 text-xs font-bold">4</span>
@@ -69,7 +82,7 @@ export default async function DashboardPage() {
           </ol>
         </CardBody>
       </Card>
-      <p className="text-sm text-gray-500">Quality indicators will appear here once suppliers and incidents are recorded.</p>
+      <p className="text-sm text-gray-500">Quality indicators will appear here once incidents and SCARs are recorded.</p>
     </div>
   );
 }

@@ -20,7 +20,7 @@ Phase 0 (design before code) documents, for review:
 - [x] Phase 0: design (approved)
 - [x] M1 Foundations: monorepo, database with tenant isolation and audit log, design system, CI
 - [x] M2 Identity and organizations: sign-up, email verification, password reset, company setup, team invitations and roles
-- [ ] M3 Suppliers
+- [x] M3 Suppliers: supplier database, contacts, status changes with reasons, CSV import and export, plan limits
 - [ ] M4 Incidents and attachments
 - [ ] M5 SCAR workflow
 - [ ] M6 Supplier portal

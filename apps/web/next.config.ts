@@ -9,8 +9,10 @@ const securityHeaders = [
 ];
 
 const config: NextConfig = {
-  transpilePackages: ["@qualiflow/ui", "@qualiflow/db", "@qualiflow/config"],
+  transpilePackages: ["@qualiflow/ui", "@qualiflow/db", "@qualiflow/config", "@qualiflow/domain"],
   poweredByHeader: false,
+  // Supplier CSV imports are up to 2 MB of text.
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
